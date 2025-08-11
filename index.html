@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌌 LUCA BOETTI MAYHEM CONTROL CENTER 🌌</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            cursor: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32"><text y="20" font-size="20">💫</text></svg>'), auto;
+        }
+
+        body {
+            overflow: hidden;
+            background: black;
+            font-family: "Comic Sans MS", cursive;
+            position: relative;
+        }
+
+        .control-panel {
+            position: fixed;
+            top: 10px;
+            left: 10px;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.8);
+            border: 3px solid;
+            border-image: linear-gradient(45deg, #ff00ff, #00ffff, #ffff00, #ff00ff) 1;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 30px rgba(255, 0, 255, 0.8);
+            max-width: 250px;
+            animation: panelGlow 2s infinite alternate;
+        }
+
+        @keyframes panelGlow {
+            0% { box-shadow: 0 0 30px rgba(255, 0, 255, 0.8); }
+            100% { box-shadow: 0 0 50px rgba(0, 255, 255, 1); }
+        }
+
+        .control-title {
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 15px;
+            text-shadow: 0 0 10px #ff00ff;
+            background: linear-gradient(90deg, #ff00ff, #00ffff, #ffff00);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .control-button {
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0;
+            background: linear-gradient(45deg, #ff00ff, #00ffff);
+            border: none;
+            color: white;
+            font-weight: bold;
+            font-family: "Comic Sans MS", cursive;
+            cursor: pointer;
+            border-radius: 5px;
+            text-transform: uppercase;
+            font-size: 12px;
+            transition: all 0.3s;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
+        .control-button:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 1);
+            background: linear-gradient(45deg, #00ffff, #ffff00);
+        }
+
+        .control-button.active {
+            background: linear-gradient(45deg, #00ff00, #ffff00);
+            animation: buttonPulse 0.5s infinite;
+        }
+
+        @keyframes buttonPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .slider-container {
+            margin: 10px 0;
+        }
+
+        .slider-label {
+            color: white;
+            font-size: 12px;
+            text-shadow: 0 0 5px #00ffff;
+            margin-bottom: 5px;
+        }
+
+        .slider {
+            width: 100%;
+            -webkit-appearance: none;
+            height: 10px;
+            border-radius: 5px;
+            background: linear-gradient(90deg, #ff00ff, #00ffff, #ffff00);
+            outline: none;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: white;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 1);
+        }
+
+        .galaxy-bg {
+            position: fixed;
+            width: 200%;
+            height: 200%;
+            top: -50%;
+            left: -50%;
+            background: 
+                radial-gradient(circle at 20% 50%, #ff00ff, transparent 50%),
+                radial-gradient(circle at 80% 80%, #00ffff, transparent 50%),
+                radial-gradient(circle at 40% 80%, #ffff00, transparent 50%),
+                radial-gradient(circle at 80% 20%, #ff00aa, transparent 50%);
+            animation: galaxyRotate 10s linear infinite;
+            filter: blur(2px) contrast(2);
+            display: none;
+        }
+
+        .galaxy-bg.active {
+            display: block;
+        }
+
+        @keyframes galaxyRotate {
+            0% { transform: rotate(0deg) scale(1.5); }
+            100% { transform: rotate(360deg) scale(1.5); }
+        }
+
+        .container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            perspective: 1000px;
+        }
+
+        .main-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: clamp(80px, 18vw, 180px);
+            font-weight: 900;
+            text-transform: uppercase;
+            color: white;
+            text-shadow: 0 0 30px rgba(255,0,255,0.8);
+            z-index: 100;
+            white-space: nowrap;
+            transition: all 0.5s;
+        }
+
+        .main-text.rainbow {
+            background: linear-gradient(45deg, 
+                #ff00ff, #00ffff, #ffff00, #ff00ff, #00ff00, 
+                #ff0066, #6600ff, #00ffff, #ff00ff);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: gradientShift 2s linear infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 100% 50%; }
+        }
+
+        .main-text.pulse {
+            animation: mainPulse 0.5s ease-in-out infinite;
+        }
+
+        @keyframes mainPulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -50%) scale(1.2); }
+        }
+
+        .main-text.rotate3d {
+            animation: rotate3D 2s linear infinite;
+        }
+
+        @keyframes rotate3D {
+            0% { transform: translate(-50%, -50%) rotateY(0deg) rotateX(0deg); }
+            100% { transform: translate(-50%, -50%) rotateY(360deg) rotateX(360deg); }
+        }
+
+        .main-text.glitch {
+            animation: glitchEffect 0.3s infinite;
+        }
+
+        @keyframes glitchEffect {
+            0%, 100% { 
+                text-shadow: 
+                    2px 2px 0 #ff00ff,
+                    -2px -2px 0 #00ffff;
+            }
+            25% { 
+                text-shadow: 
+                    -2px 2px 0 #00ff00,
+                    2px -2px 0 #ff0000;
+            }
+        }
+
+        .orbiting-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            font-size: 40px;
+            font-weight: bold;
+            color: white;
+            display: none;
+        }
+
+        .orbiting-text.active {
+            display: block;
+            background: linear-gradient(90deg, #ff00ff, #00ffff, #ffff00);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: orbit1 4s linear infinite;
+        }
+
+        @keyframes orbit1 {
+            0% { transform: rotate(0deg) translateX(200px) rotate(0deg); }
+            100% { transform: rotate(360deg) translateX(200px) rotate(-360deg); }
+        }
+
+        .star {
+            position: absolute;
+            color: white;
+            font-size: 20px;
+            text-shadow: 0 0 10px white;
+            animation: twinkle 1s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0; }
+            50% { opacity: 1; }
+        }
+
+        .supernova {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, 
+                rgba(255,255,255,1) 0%, 
+                rgba(255,0,255,0.8) 20%, 
+                rgba(0,255,255,0.6) 40%, 
+                transparent 100%);
+            border-radius: 50%;
+            animation: explode 3s ease-out;
+        }
+
+        @keyframes explode {
+            0% { 
+                transform: scale(0);
+                opacity: 1;
+            }
+            100% { 
+                transform: scale(3);
+                opacity: 0;
+            }
+        }
+
+        .strobe-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            display: none;
+            z-index: 999;
+        }
+
+        .strobe-overlay.active {
+            display: block;
+            animation: strobe 0.1s infinite;
+        }
+
+        @keyframes strobe {
+            0%, 50%, 100% { background: transparent; }
+            25% { background: rgba(255, 0, 255, 0.2); }
+            75% { background: rgba(0, 255, 255, 0.2); }
+        }
+
+        .laser {
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #ff00ff, #00ffff, #ffff00, transparent);
+            display: none;
+        }
+
+        .laser.active {
+            display: block;
+            animation: scan 2s infinite linear;
+        }
+
+        @keyframes scan {
+            0% { top: -2px; }
+            100% { top: 100vh; }
+        }
+
+        .chaos-text {
+            position: absolute;
+            font-size: 30px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .matrix-rain {
+            position: absolute;
+            font-size: 20px;
+            color: #00ff00;
+            text-shadow: 0 0 5px #00ff00;
+            font-family: monospace;
+            animation: matrixFall 2s linear infinite;
+        }
+
+        @keyframes matrixFall {
+            0% { 
+                top: -50px;
+                opacity: 1;
+            }
+            100% { 
+                top: 100vh;
+                opacity: 0;
+            }
+        }
+
+        .emoji-rain {
+            position: absolute;
+            font-size: 40px;
+            animation: fall 3s infinite linear;
+        }
+
+        @keyframes fall {
+            0% { 
+                top: -50px;
+                transform: rotate(0deg);
+            }
+            100% { 
+                top: 110vh;
+                transform: rotate(720deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="galaxy-bg"></div>
+    <div class="strobe-overlay"></div>
+    
+    <div class="control-panel">
+        <div class="control-title">🎛️ MAYHEM CONTROL 🎛️</div>
+        
+        <button class="control-button" onclick="toggleEffect('rainbow')">🌈 RAINBOW MODE</button>
+        <button class="control-button" onclick="toggleEffect('pulse')">💗 PULSE MODE</button>
+        <button class="control-button" onclick="toggleEffect('rotate3d')">🌀 3D ROTATE</button>
+        <button class="control-button" onclick="toggleEffect('glitch')">📺 GLITCH MODE</button>
+        <button class="control-button" onclick="toggleGalaxy()">🌌 GALAXY BACKGROUND</button>
+        <button class="control-button" onclick="toggleOrbiting()">🪐 ORBITAL CHAOS</button>
+        <button class="control-button" onclick="toggleStars()">⭐ STAR FIELD</button>
+        <button class="control-button" onclick="toggleSupernovas()">💥 SUPERNOVAS</button>
+        <button class="control-button" onclick="toggleStrobe()">⚡ STROBE LIGHTS</button>
+        <button class="control-button" onclick="toggleLasers()">🔦 LASER SCAN</button>
+        <button class="control-button" onclick="toggleMatrix()">💻 MATRIX RAIN</button>
+        <button class="control-button" onclick="toggleEmojis()">🎆 EMOJI STORM</button>
+        <button class="control-button" onclick="toggleChaosText()">🔤 TEXT EXPLOSION</button>
+        
+        <div class="slider-container">
+            <div class="slider-label">CHAOS INTENSITY: <span id="intensity-value">5</span></div>
+            <input type="range" class="slider" id="intensity" min="1" max="10" value="5" onchange="updateIntensity(this.value)">
+        </div>
+        
+        <button class="control-button" onclick="activateEverything()" style="background: linear-gradient(45deg, red, orange, yellow, green, blue, indigo, violet); font-size: 14px;">
+            🚨 MAXIMUM CHAOS 🚨
+        </button>
+        <button class="control-button" onclick="deactivateEverything()" style="background: #333;">
+            😌 CALM DOWN
+        </button>
+    </div>
+    
+    <div class="container">
+        <div class="main-text" id="mainText">LUCA BOETTI</div>
+        
+        <!-- Orbital texts (hidden by default) -->
+        <div class="orbiting-text" id="orbit1">LUCA BOETTI</div>
+        <div class="orbiting-text" id="orbit2" style="animation-delay: 1s;">LUCA BOETTI</div>
+        <div class="orbiting-text" id="orbit3" style="animation-delay: 2s;">LUCA BOETTI</div>
+        
+        <!-- Lasers (hidden by default) -->
+        <div class="laser" id="laser1"></div>
+        <div class="laser" id="laser2" style="animation-delay: 0.5s;"></div>
+        <div class="laser" id="laser3" style="animation-delay: 1s;"></div>
+    </div>
+
+    <script>
+        let effects = {
+            stars: false,
+            supernovas: false,
+            matrix: false,
+            emojis: false,
+            chaosText: false
+        };
+        
+        let intervals = {
+            stars: null,
+            supernovas: null,
+            matrix: null,
+            emojis: null,
+            chaosText: null
+        };
+        
+        let intensity = 5;
+
+        function toggleEffect(effect) {
+            const mainText = document.getElementById('mainText');
+            mainText.classList.toggle(effect);
+            event.target.classList.toggle('active');
+        }
+
+        function toggleGalaxy() {
+            document.querySelector('.galaxy-bg').classList.toggle('active');
+            event.target.classList.toggle('active');
+        }
+
+        function toggleOrbiting() {
+            const orbitals = document.querySelectorAll('.orbiting-text');
+            orbitals.forEach(orb => orb.classList.toggle('active'));
+            event.target.classList.toggle('active');
+        }
+
+        function toggleStrobe() {
+            document.querySelector('.strobe-overlay').classList.toggle('active');
+            event.target.classList.toggle('active');
+        }
+
+        function toggleLasers() {
+            const lasers = document.querySelectorAll('.laser');
+            lasers.forEach(laser => laser.classList.toggle('active'));
+            event.target.classList.toggle('active');
+        }
+
+        function toggleStars() {
+            effects.stars = !effects.stars;
+            event.target.classList.toggle('active');
+            
+            if (effects.stars) {
+                intervals.stars = setInterval(() => {
+                    createStar();
+                }, 1000 / intensity);
+            } else {
+                clearInterval(intervals.stars);
+            }
+        }
+
+        function toggleSupernovas() {
+            effects.supernovas = !effects.supernovas;
+            event.target.classList.toggle('active');
+            
+            if (effects.supernovas) {
+                intervals.supernovas = setInterval(() => {
+                    createSupernova();
+                }, 3000 / intensity);
+            } else {
+                clearInterval(intervals.supernovas);
+            }
+        }
+
+        function toggleMatrix() {
+            effects.matrix = !effects.matrix;
+            event.target.classList.toggle('active');
+            
+            if (effects.matrix) {
+                intervals.matrix = setInterval(() => {
+                    createMatrixRain();
+                }, 500 / intensity);
+            } else {
+                clearInterval(intervals.matrix);
+            }
+        }
+
+        function toggleEmojis() {
+            effects.emojis = !effects.emojis;
+            event.target.classList.toggle('active');
+            
+            if (effects.emojis) {
+                intervals.emojis = setInterval(() => {
+                    createEmoji();
+                }, 800 / intensity);
+            } else {
+                clearInterval(intervals.emojis);
+            }
+        }
+
+        function toggleChaosText() {
+            effects.chaosText = !effects.chaosText;
+            event.target.classList.toggle('active');
+            
+            if (effects.chaosText) {
+                intervals.chaosText = setInterval(() => {
+                    createChaosText();
+                }, 600 / intensity);
+            } else {
+                clearInterval(intervals.chaosText);
+            }
+        }
+
+        function createStar() {
+            const texts = ['LUCA', 'BOETTI', '✨', '⭐', '💫'];
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.textContent = texts[Math.floor(Math.random() * texts.length)];
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 2 + 's';
+            document.querySelector('.container').appendChild(star);
+            setTimeout(() => star.remove(), 2000);
+        }
+
+        function createSupernova() {
+            const supernova = document.createElement('div');
+            supernova.className = 'supernova';
+            supernova.style.left = Math.random() * 100 + '%';
+            supernova.style.top = Math.random() * 100 + '%';
+            document.querySelector('.container').appendChild(supernova);
+            
+            const text = document.createElement('div');
+            text.style.position = 'absolute';
+            text.style.top = '50%';
+            text.style.left = '50%';
+            text.style.transform = 'translate(-50%, -50%)';
+            text.style.fontSize = '40px';
+            text.style.fontWeight = 'bold';
+            text.style.color = 'white';
+            text.textContent = 'LUCA BOETTI';
+            supernova.appendChild(text);
+            
+            setTimeout(() => supernova.remove(), 3000);
+        }
+
+        function createMatrixRain() {
+            const texts = ['LUCA', 'BOETTI', '01', '10'];
+            const matrix = document.createElement('div');
+            matrix.className = 'matrix-rain';
+            matrix.textContent = texts[Math.floor(Math.random() * texts.length)];
+            matrix.style.left = Math.random() * 100 + '%';
+            matrix.style.animationDuration = (Math.random() * 2 + 1) + 's';
+            document.querySelector('.container').appendChild(matrix);
+            setTimeout(() => matrix.remove(), 3000);
+        }
+
+        function createEmoji() {
+            const emojis = ['⚡', '🌟', '✨', '💫', '🔥', '🎆', '🎇', '💥'];
+            const emoji = document.createElement('div');
+            emoji.className = 'emoji-rain';
+            emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+            emoji.style.left = Math.random() * 100 + '%';
+            emoji.style.animationDuration = (Math.random() * 2 + 2) + 's';
+            document.querySelector('.container').appendChild(emoji);
+            setTimeout(() => emoji.remove(), 4000);
+        }
+
+        function createChaosText() {
+            const texts = ['LUCA!', 'BOETTI!', 'LUCA BOETTI!'];
+            const colors = ['#ff00ff', '#00ffff', '#ffff00', '#00ff00', '#ff0066'];
+            const chaosText = document.createElement('div');
+            chaosText.className = 'chaos-text';
+            chaosText.textContent = texts[Math.floor(Math.random() * texts.length)];
+            chaosText.style.left = Math.random() * 90 + '%';
+            chaosText.style.top = Math.random() * 90 + '%';
+            chaosText.style.color = colors[Math.floor(Math.random() * colors.length)];
+            chaosText.style.fontSize = (Math.random() * 40 + 20) + 'px';
+            chaosText.style.transform = `rotate(${Math.random() * 360}deg)`;
+            chaosText.style.textShadow = `0 0 20px ${colors[Math.floor(Math.random() * colors.length)]}`;
+            document.querySelector('.container').appendChild(chaosText);
+            setTimeout(() => chaosText.remove(), 2000);
+        }
+
+        function updateIntensity(value) {
+            intensity = value;
+            document.getElementById('intensity-value').textContent = value;
+            
+            // Restart all active effects with new intensity
+            Object.keys(effects).forEach(effect => {
+                if (effects[effect]) {
+                    clearInterval(intervals[effect]);
+                    
+                    switch(effect) {
+                        case 'stars':
+                            intervals.stars = setInterval(createStar, 1000 / intensity);
+                            break;
+                        case 'supernovas':
+                            intervals.supernovas = setInterval(createSupernova, 3000 / intensity);
+                            break;
+                        case 'matrix':
+                            intervals.matrix = setInterval(createMatrixRain, 500 / intensity);
+                            break;
+                        case 'emojis':
+                            intervals.emojis = setInterval(createEmoji, 800 / intensity);
+                            break;
+                        case 'chaosText':
+                            intervals.chaosText = setInterval(createChaosText, 600 / intensity);
+                            break;
+                    }
+                }
+            });
+        }
+
+        function activateEverything() {
+            // Activate all visual effects
+            document.getElementById('mainText').className = 'main-text rainbow pulse rotate3d glitch';
+            document.querySelector('.galaxy-bg').classList.add('active');
+            document.querySelector('.strobe-overlay').classList.add('active');
+            document.querySelectorAll('.orbiting-text').forEach(orb => orb.classList.add('active'));
+            document.querySelectorAll('.laser').forEach(laser => laser.classList.add('active'));
+            
+            // Activate all buttons
+            document.querySelectorAll('.control-button').forEach(btn => {
+                if (!btn.textContent.includes('CHAOS') && !btn.textContent.includes('CALM')) {
+                    btn.classList.add('active');
+                }
+            });
+            
+            // Set intensity to maximum
+            document.getElementById('intensity').value = 10;
+            updateIntensity(10);
+            
+            // Start all generative effects
+            effects = { stars: true, supernovas: true, matrix: true, emojis: true, chaosText: true };
+            
+            Object.keys(intervals).forEach(key => clearInterval(intervals[key]));
+            
+            intervals.stars = setInterval(createStar, 100);
+            intervals.supernovas = setInterval(createSupernova, 300);
+            intervals.matrix = setInterval(createMatrixRain, 50);
+            intervals.emojis = setInterval(createEmoji, 80);
+            intervals.chaosText = setInterval(createChaosText, 60);
+            
+            // Add explosion effect
+            for(let i = 0; i < 20; i++) {
+                setTimeout(() => createSupernova(), i * 100);
+            }
+        }
+
+        function deactivateEverything() {
+            // Remove all effects
+            document.getElementById('mainText').className = 'main-text';
+            document.querySelector('.galaxy-bg').classList.remove('active');
+            document.querySelector('.strobe-overlay').classList.remove('active');
+            document.querySelectorAll('.orbiting-text').forEach(orb => orb.classList.remove('active'));
+            document.querySelectorAll('.laser').forEach(laser => laser.classList.remove('active'));
+            
+            // Deactivate all buttons
+            document.querySelectorAll('.control-button').forEach(btn => btn.classList.remove('active'));
+            
+            // Stop all intervals
+            Object.keys(intervals).forEach(key => {
+                clearInterval(intervals[key]);
+                intervals[key] = null;
+            });
+            
+            effects = { stars: false, supernovas: false, matrix: false, emojis: false, chaosText: false };
+            
+            // Clean up existing elements
+            document.querySelectorAll('.star, .supernova, .matrix-rain, .emoji-rain, .chaos-text').forEach(el => el.remove());
+        }
+
+        // Console easter egg
+        console.log('%c 🎛️ LUCA BOETTI CONTROL CENTER ACTIVATED 🎛️ ', 'font-size: 40px; font-weight: bold; background: linear-gradient(90deg, #ff00ff, #00ffff, #ffff00); color: white; padding: 10px;');
+        console.log('%c Use the control panel to unleash mayhem! ', 'font-size: 20px; color: cyan;');
+    </script>
+</body>
+</html>
